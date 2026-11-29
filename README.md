@@ -17,8 +17,9 @@ This directory contains Bible verse text bundled with the website and served dir
   Statenvertaling as well; its CrossWire verse text and Strong's tags stay intact.
   No other translation receives these shared references. Bible Study shows passage headings
   through its existing section-heading switch and clickable cross-references.
-  Cross-references appear under one book icon per verse; hover, click or use
-  the keyboard to open the list and select a reference.
+  Cross-references appear under one book icon per verse; hover, click or use the
+  keyboard to open the list. Selecting a reference opens a passage preview without
+  navigating away.
   References to books absent from the local dataset remain visible without an
   internal link. In the Dutch interface, **OpenVertaling kanttekeningen** is
   available as a separate commentary source, regardless of the selected Bible.
