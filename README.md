@@ -32,6 +32,40 @@ This directory contains Bible verse text bundled with the website and served dir
 
 The app reads these files locally, so displaying the Statenvertaling does not require an API.Bible request and does not consume API quota. The source is CrossWire's public-domain `DutSVVA` SWORD module.
 
+## OpenVertaling word links
+
+`openvertaling/woordkoppelingen/` contains 66 compressed files, one per canonical
+book. They contain the Dutch `text2026`/`textHerzien` verse text and the
+publisher's `woordnummers` links, review status and provenance. The files do not
+copy the upstream ground-text, dictionary, HSV or NBG fields.
+
+- **Author and source:** [William Carey Missions, Open Vertaling chapter data](https://github.com/William-Carey-Missions/website-open-bijbelvertaling/tree/4c81705660adeec2b9150a89c003fe87f76ea69c/data).
+- **Revision:** `4c81705660adeec2b9150a89c003fe87f76ea69c`. Each compressed book
+  also records the SHA-256 of every upstream chapter used.
+- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  for the OpenVertaling text and the project's own word links, as explicitly
+  stated in the [upstream README](https://github.com/William-Carey-Missions/website-open-bijbelvertaling/blob/4c81705660adeec2b9150a89c003fe87f76ea69c/README.md).
+  Other sources and software in the upstream repository are not automatically
+  CC0; see its [source and license information](https://opengodsword.com/bronnen.html).
+- **Source data:** 66 books, 1,189 chapters, 31,175 verses and 427,516 word-link
+  records at the pinned revision. These counts describe the source, not the
+  number of links usable by this site. Upstream notes that its corpus has not
+  been fully checked; a review status is not a guarantee of correctness.
+
+The importer extracts only the relevant CC0 fields from a clean checkout at the
+specified revision. For example, with the canonical `data/<book>/` directories
+checked out:
+
+```sh
+python openvertaling/import_word_alignments.py /path/to/website-open-bijbelvertaling
+```
+
+Changing the upstream revision requires reviewing its licensing, source schema
+and data before changing the importer's pin. Regenerate all 66 files together.
+Restart the website and invalidate its alignment caches after updating the data.
+The website's original-language texts remain sourced separately from STEPBible
+under its own CC BY 4.0 terms.
+
 ## File format
 
 Each `<Book>.json.gz` is UTF-8 JSON with this structure:
