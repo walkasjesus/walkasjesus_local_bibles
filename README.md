@@ -5,6 +5,30 @@ This directory contains Bible verse text bundled with the website and served dir
 ## Contents
 
 - `statenvertaling/`: Dutch Statenvertaling verse text, one compressed JSON file per Bible book. The `LocalStatenvertalingBible` adapter in `walkasjesus_app/models/bibles.py` registers it as `NL - SV - Statenvertaling` (`svv-statenvertaling`).
+- `openvertaling/`: publisher JSON exports for two separate Dutch translations:
+  `OpenVertaling` (`openvertaling`, `OV`) and `OpenVertaling Paraphrase`
+  (`openvertaling-parafrase`, `OVP`). Both use **CC0 1.0 (publiek domein)**,
+  from [OpenVertaling downloads](https://openvertaling.nl/views/download/download.view.html).
+  Keep `open-vertaling-bijbel.json` and `openvertaling-parafrase-bijbel.json`
+  in this directory. Their chosen display settings, including divine names,
+  are preserved. The plain-text adapter omits note and cross-reference markers,
+  and does not replace either edition's text with the embedded `sv1888` text.
+  That explicit pairing supplies cross-reference metadata to the existing local
+  Statenvertaling as well; its CrossWire verse text and Strong's tags stay intact.
+  No other translation receives these shared references. Bible Study shows passage headings
+  through its existing section-heading switch and clickable cross-references.
+  Cross-references appear under one book icon per verse; hover, click or use
+  the keyboard to open the list and select a reference.
+  References to books absent from the local dataset remain visible without an
+  internal link. In the Dutch interface, **OpenVertaling kanttekeningen** is
+  available as a separate commentary source, regardless of the selected Bible.
+  Reading and searching these editions require no API.Bible calls. Restart
+  server processes after replacing the source files to clear the in-memory index.
+  Both exports follow Dutch Statenvertaling numbering, including numbered Psalm
+  superscriptions. Bible Study uses the existing Dutch-to-Hebrew mapping for
+  differences in Hosea, Joel, Malachi and other books. Citation targets use the
+  same mapping, preserve verse ranges, and leave chapter-only references readable
+  without guessing a verse.
 
 The app reads these files locally, so displaying the Statenvertaling does not require an API.Bible request and does not consume API quota. The source is CrossWire's public-domain `DutSVVA` SWORD module.
 
