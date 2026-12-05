@@ -67,6 +67,25 @@ Restart the website and invalidate its alignment caches after updating the data.
 The website's original-language texts remain sourced separately from STEPBible
 under its own CC BY 4.0 terms.
 
+`openvertaling/woordkoppelingen/_usage.json.gz` is a derived, text-free
+Strong-number concordance for the Dutch word explorer and Strong details.
+It counts individual publisher-linked words separately from Statenvertaling and
+stores unique OpenVertaling verse references in its Dutch source numbering.
+It includes only manually reviewed or automatically high-confidence links with
+one Strong number and a valid unambiguous token position, when the source verse
+matches the bundled local text (allowing the JAHWEH/YHWH display variant).
+These publisher links are not independently verified by the site.
+
+After updating the word links or local OpenVertaling text, regenerate from the
+website directory and deploy the resulting file with this submodule:
+
+```sh
+python manage.py build_openvertaling_usage
+```
+
+Restart website processes and clear the original-text cache after updating the
+index. A missing or invalid index is logged and shown as unavailable.
+
 ## File format
 
 Each `<Book>.json.gz` is UTF-8 JSON with this structure:
